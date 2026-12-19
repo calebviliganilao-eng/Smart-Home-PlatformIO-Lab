@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1320" viewBox="0 0 1800 1320" role="img" aria-labelledby="title desc">
+  <title id="title">Full wiring diagram: two ESP32-WROOM-32 smart home nodes</title>
+  <desc id="desc">Plug relay wiring and shared I2C wiring for SSD1306 OLED, BME280, and TSL2561 on a second ESP32-WROOM-32.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #172b3a; }
+      .title { font-size: 38px; font-weight: 700; }
+      .subtitle { font-size: 19px; fill: #536777; }
+      .panel-title { font-size: 25px; font-weight: 700; }
+      .body { font-size: 17px; }
+      .small { font-size: 15px; }
+      .tiny { font-size: 13px; }
+      .pin { font-size: 15px; font-weight: 700; }
+      .card-title { font-size: 18px; font-weight: 700; }
+      .muted { fill: #536777; }
+      .white { fill: #fff; }
+      .wire { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 6; }
+      .thin { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 3; }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#536777"/>
+    </marker>
+  </defs>
+
+  <rect width="1800" height="1320" fill="#f3f6fa"/>
+  <text x="56" y="64" class="title">FULL WIRING: TWO ESP32-WROOM-32 BOARDS</text>
+  <text x="58" y="101" class="subtitle">Plug node + environmental sensor node with SSD1306 OLED. Use this pinout for your WROOM-32 boards.</text>
+
+  <!-- Plug panel -->
+  <rect x="45" y="140" width="810" height="1085" rx="22" fill="#ffffff" stroke="#cbd7e1" stroke-width="2"/>
+  <text x="78" y="190" class="panel-title">1. SMART PLUG</text>
+  <text x="78" y="222" class="body muted">ESP32-WROOM-32 + relay module with 3.3 V compatible input</text>
+
+  <!-- Plug board -->
+  <rect x="112" y="300" width="245" height="540" rx="20" fill="#1e6c58" stroke="#124536" stroke-width="4"/>
+  <rect x="137" y="330" width="195" height="120" rx="12" fill="#263c50" stroke="#112535" stroke-width="3"/>
+  <path d="M154 347 h150 M154 357 h150 M154 367 h150" stroke="#d5e1e8" stroke-width="3" opacity=".75"/>
+  <text x="234" y="398" text-anchor="middle" class="small white" font-weight="700">ESP32-WROOM-32</text>
+  <rect x="191" y="775" width="86" height="34" rx="7" fill="#bac5ce" stroke="#596b78" stroke-width="3"/>
+  <rect x="206" y="796" width="56" height="16" fill="#344958"/>
+  <text x="234" y="864" text-anchor="middle" class="small white" font-weight="700">PLUG BOARD</text>
+  <!-- Plug board pins -->
+  <g fill="#d7b95d" stroke="#8b6d1d" stroke-width="1">
+    <rect x="348" y="473" width="18" height="18" rx="3"/>
+    <rect x="348" y="543" width="18" height="18" rx="3"/>
+    <rect x="348" y="613" width="18" height="18" rx="3"/>
+  </g>
+  <text x="114" y="482" class="pin white">GPIO19</text>
+  <text x="114" y="552" class="pin white">VIN / rated VCC</text>
+  <text x="114" y="622" class="pin white">GND</text>
+
+  <!-- Wires to relay -->
+  <path d="M366 482 H410 V426 H506" class="wire" stroke="#e9ad18"/>
+  <path d="M366 552 H438 V481 H506" class="wire" stroke="#d94b4b"/>
+  <path d="M366 622 H463 V536 H506" class="wire" stroke="#273746"/>
+  <text x="388" y="462" class="small" fill="#9a6c00" font-weight="700">GPIO19</text>
+  <text x="412" y="535" class="small" fill="#b22e2e" font-weight="700">VCC</text>
+  <text x="446" y="590" class="small" fill="#273746" font-weight="700">GND</text>
+
+  <!-- Relay module -->
+  <rect x="500" y="315" width="300" height="390" rx="16" fill="#e5eff5" stroke="#527082" stroke-width="3"/>
+  <text x="650" y="354" text-anchor="middle" class="card-title">RELAY MODULE</text>
+  <text x="650" y="380" text-anchor="middle" class="small muted">Check coil supply and input rating</text>
+  <g fill="#d7b95d" stroke="#8b6d1d" stroke-width="1">
+    <circle cx="510" cy="426" r="7"/><circle cx="510" cy="481" r="7"/><circle cx="510" cy="536" r="7"/>
+  </g>
+  <text x="529" y="432" class="pin">IN1</text>
+  <text x="529" y="487" class="pin">VCC</text>
+  <text x="529" y="542" class="pin">GND</text>
+  <rect x="582" y="424" width="118" height="119" rx="12" fill="#254f69" stroke="#183548" stroke-width="3"/>
+  <text x="641" y="472" text-anchor="middle" class="small white" font-weight="700">OPTO</text>
+  <text x="641" y="497" text-anchor="middle" class="small white">+ RELAY</text>
+  <text x="641" y="522" text-anchor="middle" class="tiny white">coil isolated</text>
+  <rect x="718" y="427" width="62" height="112" rx="5" fill="#e5d39a" stroke="#80682a" stroke-width="2"/>
+  <circle cx="749" cy="450" r="8" fill="#fff7d9" stroke="#80682a" stroke-width="2"/>
+  <circle cx="749" cy="482" r="8" fill="#fff7d9" stroke="#80682a" stroke-width="2"/>
+  <circle cx="749" cy="514" r="8" fill="#fff7d9" stroke="#80682a" stroke-width="2"/>
+  <text x="749" y="570" text-anchor="middle" class="tiny" font-weight="700">COM / NO / NC</text>
+  <rect x="699" y="415" width="101" height="180" rx="10" fill="none" stroke="#c64141" stroke-width="3" stroke-dasharray="9 7"/>
+  <text x="650" y="640" text-anchor="middle" class="small" fill="#a32b2b" font-weight="700">LEAVE CONTACTS OPEN</text>
+
+  <rect x="92" y="920" width="714" height="238" rx="16" fill="#f7f9fb" stroke="#d4dee6" stroke-width="2"/>
+  <text x="120" y="963" class="card-title">PLUG CONNECTIONS</text>
+  <text x="120" y="1001" class="body"><tspan font-weight="700">GPIO19</tspan><tspan> → Relay IN1 (firmware input is active-low)</tspan></text>
+  <text x="120" y="1036" class="body"><tspan font-weight="700">Rated supply</tspan><tspan> → Relay VCC (5 V for pictured coils)</tspan></text>
+  <text x="120" y="1071" class="body"><tspan font-weight="700">GND</tspan><tspan> → Relay GND</tspan></text>
+  <text x="120" y="1110" class="small muted">Onboard BOOT button: GPIO0. Onboard LED: GPIO2.</text>
+
+  <!-- Sensor panel -->
+  <rect x="885" y="140" width="870" height="1085" rx="22" fill="#ffffff" stroke="#cbd7e1" stroke-width="2"/>
+  <text x="920" y="190" class="panel-title">2. MULTISENSOR + OLED</text>
+  <text x="920" y="222" class="body muted">ESP32-WROOM-32 uses GPIO21/22 for the shared I2C bus</text>
+
+  <!-- Sensor board -->
+  <rect x="930" y="315" width="230" height="535" rx="20" fill="#1e6c58" stroke="#124536" stroke-width="4"/>
+  <rect x="950" y="345" width="190" height="118" rx="12" fill="#263c50" stroke="#112535" stroke-width="3"/>
+  <path d="M966 362 h148 M966 372 h148 M966 382 h148" stroke="#d5e1e8" stroke-width="3" opacity=".75"/>
+  <text x="1045" y="414" text-anchor="middle" class="small white" font-weight="700">ESP32-WROOM-32</text>
+  <rect x="1002" y="784" width="86" height="34" rx="7" fill="#bac5ce" stroke="#596b78" stroke-width="3"/>
+  <rect x="1017" y="805" width="56" height="16" fill="#344958"/>
+  <text x="1045" y="875" text-anchor="middle" class="small white" font-weight="700">SENSOR BOARD</text>
+  <g fill="#d7b95d" stroke="#8b6d1d" stroke-width="1">
+    <rect x="1151" y="474" width="18" height="18" rx="3"/>
+    <rect x="1151" y="531" width="18" height="18" rx="3"/>
+    <rect x="1151" y="588" width="18" height="18" rx="3"/>
+    <rect x="1151" y="645" width="18" height="18" rx="3"/>
+  </g>
+  <text x="936" y="487" class="pin white">GPIO21</text>
+  <text x="936" y="544" class="pin white">GPIO22</text>
+  <text x="936" y="601" class="pin white">3V3</text>
+  <text x="936" y="658" class="pin white">GND</text>
+
+  <!-- Sensor wiring runs -->
+  <path d="M1169 483 H1202" class="wire" stroke="#2b9a61"/>
+  <path d="M1169 540 H1202" class="wire" stroke="#3778c2"/>
+  <path d="M1169 597 H1202" class="wire" stroke="#d94b4b"/>
+  <path d="M1169 654 H1202" class="wire" stroke="#273746"/>
+
+  <!-- I2C bus table -->
+  <rect x="1200" y="280" width="515" height="335" rx="16" fill="#f7f9fb" stroke="#aabac7" stroke-width="2"/>
+  <text x="1230" y="322" class="card-title">SHARED BUS: CONNECT ALL THREE MODULES</text>
+  <path d="M1235 355 H1283" class="wire" stroke="#2b9a61"/><text x="1300" y="361" class="body"><tspan font-weight="700">GPIO21</tspan><tspan> → SDA on each module</tspan></text>
+  <path d="M1235 405 H1283" class="wire" stroke="#3778c2"/><text x="1300" y="411" class="body"><tspan font-weight="700">GPIO22</tspan><tspan> → SCL on each module</tspan></text>
+  <path d="M1235 455 H1283" class="wire" stroke="#d94b4b"/><text x="1300" y="461" class="body"><tspan font-weight="700">3V3</tspan><tspan> → VCC on each module</tspan></text>
+  <path d="M1235 505 H1283" class="wire" stroke="#273746"/><text x="1300" y="511" class="body"><tspan font-weight="700">GND</tspan><tspan> → GND on each module</tspan></text>
+  <text x="1230" y="557" class="small muted">All three share these four connections in parallel.</text>
+  <text x="1230" y="585" class="small muted">Use 3.3 V logic and one common ground.</text>
+
+  <!-- Sensor device cards -->
+  <g>
+    <rect x="1200" y="650" width="515" height="130" rx="15" fill="#eef7ff" stroke="#83a9c7" stroke-width="2"/>
+    <rect x="1222" y="681" width="88" height="66" rx="8" fill="#173c5a"/>
+    <rect x="1233" y="692" width="66" height="43" rx="3" fill="#18222b" stroke="#81d9e7" stroke-width="2"/>
+    <text x="1330" y="690" class="card-title">SSD1306 OLED, 128×64</text>
+    <text x="1330" y="722" class="body">VCC=3V3 · GND=GND · SDA=GPIO21 · SCL=GPIO22</text>
+    <text x="1330" y="753" class="small muted">I2C address: 0x3C</text>
+  </g>
+  <g>
+    <rect x="1200" y="805" width="515" height="160" rx="15" fill="#eff9f1" stroke="#8ab397" stroke-width="2"/>
+    <rect x="1222" y="842" width="88" height="88" rx="8" fill="#246f57" stroke="#14513c" stroke-width="2"/>
+    <rect x="1241" y="861" width="50" height="50" rx="5" fill="#d3dfd7"/>
+    <text x="1330" y="846" class="card-title">BME280</text>
+    <text x="1330" y="878" class="body">VCC=3V3 · GND=GND · SDA=GPIO21 · SCL=GPIO22</text>
+    <text x="1330" y="909" class="small muted">SDO=GND selects 0x76 · CSB=3V3 for I2C</text>
+    <text x="1330" y="938" class="small muted">The book code uses the BMP280 driver for BME280.</text>
+  </g>
+  <g>
+    <rect x="1200" y="990" width="515" height="160" rx="15" fill="#fff8ec" stroke="#c9aa70" stroke-width="2"/>
+    <rect x="1222" y="1024" width="88" height="88" rx="8" fill="#b9a269" stroke="#77653c" stroke-width="2"/>
+    <circle cx="1266" cy="1068" r="22" fill="#f1e3b8" stroke="#77653c" stroke-width="3"/>
+    <text x="1330" y="1030" class="card-title">TSL2561</text>
+    <text x="1330" y="1062" class="body">VCC=3V3 · GND=GND · SDA=GPIO21 · SCL=GPIO22</text>
+    <text x="1330" y="1093" class="small muted">Address 0x39: leave ADDR floating, if exposed.</text>
+    <text x="1330" y="1122" class="small muted">If ADDR is strapped, match code to that address.</text>
+  </g>
+
+  <!-- Wire legend / safety -->
+  <rect x="45" y="1242" width="1710" height="55" rx="13" fill="#fff1ef" stroke="#d99a92" stroke-width="2"/>
+  <text x="70" y="1278" class="body" fill="#822b26" font-weight="700">POWER OFF WHILE WIRING. LOW-VOLTAGE TEST ONLY. Keep relay COM / NO / NC disconnected; no mains wiring.</text>
+</svg>
