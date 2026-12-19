@@ -1,61 +1,105 @@
-# ESP32 Smart Home
+# ESP RainMaker Smart Home — Plug & Multisensor
 
-Two ESP-IDF firmware targets connect a smart plug and an environmental sensor through ESP RainMaker. This is a PlatformIO adaptation of Chapter 9, using generic ESP32 boards and an SSD1306 OLED.
+A full-fledged smart home IoT solution built with **ESP32-C3 DevKitM-1**, **ESP32-S3-Box Lite**, **ESP-IDF**, and **ESP RainMaker**. Control a relay-powered smart plug remotely, monitor live temperature and ambient light readings on an LCD display and mobile app, create schedules/scenes/automations, and use **Amazon Alexa** voice commands.
+
+> For detailed architecture, shared `ch9_common` component APIs, RainMaker services, troubleshooting, and enhancement ideas, see [Documentation](docs/DOCUMENTATION.md).
+
+---
 
 ## Features
 
-- Plug: relay and status LED, physical button, RainMaker power control, and a five second button hold to reset Wi-Fi.
-- Sensor: temperature and light readings, an OLED dashboard, and RainMaker reporting.
-- RainMaker: OTA support, system service, schedules, scenes, and cloud automation support.
+- **Smart Plug (`ESP32-C3 DevKitM-1`):** Controls a 3.3V optocoupler-isolated relay module via a physical button or the mobile app, with LED feedback and remote OTA updates.
+- **Multisensor (`ESP32-S3-Box Lite`):** Measures ambient light (`TSL2561`) and temperature (`BME280`) every 10 seconds, displaying live values, date/time, and MQTT status on the LCD via **LVGL**.
+- **Cloud Platform (`ESP RainMaker`):** Provides BLE/SoftAP provisioning, remote monitoring & control, OTA firmware upgrades, system reboot/Wi-Fi reset, and ESP Insights diagnostics.
+- **Smart Home Automation:** Supports **Schedules** (time-based actions), **Scenes** (grouped actions), and **Automations** (e.g., *if light intensity > 20, turn off plug*).
+- **Voice Control:** Links directly with **Amazon Alexa** (and supports Google Assistant) via the RainMaker app.
 
-## Hardware
+---
 
-The checked configuration targets ESP32 Dev Module boards with 4 MB flash. See [wiring](docs/hardware.md). ESP32-S3 and ESP32-C3 boards require different targets and pin assignments.
+## Hardware & Software Requirements
 
-## Build and verify
+### Hardware
+- **Plug Node:** `ESP32-C3 DevKitM-1` + 3.3V 1-channel relay module (with optocoupler isolation)
+- **Multisensor Node:** `ESP32-S3-Box Lite` + `BME280` breakout + `TSL2561` ambient light sensor breakout
+- Jumper wires
 
-Install PlatformIO Core and a host C++ compiler for native tests. Run from this directory.
+### Software & Mobile Apps
+- **ESP-IDF** command-line tools (`idf.py`)
+- **ESP RainMaker** mobile app (iOS / Android)
+- **Amazon Alexa** mobile app (iOS / Android)
+- **SquareLine Studio** (optional — generated UI files are included)
+- Reference repository: `https://github.com/PacktPublishing/Developing-IoT-Projects-with-ESP32-2nd-edition/tree/main/ch9`
 
-~~~powershell
-pio test -e native
-pio check -e plug -e sensor
-pio run -e plug -e sensor
-~~~
+### Pin Wiring
 
-## Flash
+| Node | Peripheral | ESP32 Pin / Interface |
+| :--- | :--- | :--- |
+| **Plug (`ESP32-C3`)** | Relay `IN1` | `GPIO19` |
+| **Multisensor (`ESP32-S3-Box Lite`)** | I2C `CLK` (`BME280` & `TSL2561`) | `IO40` (`PMOD1`) |
+| **Multisensor (`ESP32-S3-Box Lite`)** | I2C `DAT` (`BME280` & `TSL2561`) | `IO41` (`PMOD1`) |
+| **Multisensor (`ESP32-S3-Box Lite`)** | `BME280` `SDO` | `GND` |
 
-Identify the port for each board first. Replace COM8 and COM9 with the actual ports.
+---
 
-~~~powershell
-pio device list
-pio run -e plug -t upload --upload-port COM8
-pio device monitor -p COM8 -b 115200
-~~~
+## Repository Structure
 
-Exit the monitor with Ctrl+C before uploading the sensor.
+```text
+.
+├── README.md
+├── docs/
+│   └── DOCUMENTATION.md
+├── ch9_common/               # Shared ESP-IDF component
+│   ├── CMakeLists.txt
+│   └── include/
+│       ├── AppDriver.hpp     # NVS & Wi-Fi provisioning helper
+│       └── AppNode.hpp       # Base RainMaker node (OTA, schedules, scenes, insights)
+├── plug/                     # ESP32-C3 Smart Plug project
+│   ├── CMakeLists.txt
+│   ├── partitions.csv
+│   ├── sdkconfig.defaults
+│   └── main/
+│       ├── CMakeLists.txt
+│       ├── AppPlug.hpp
+│       └── plug.cpp
+└── sensor/                   # ESP32-S3-Box Lite Multisensor project
+    ├── CMakeLists.txt
+    ├── partitions.csv
+    ├── sdkconfig.defaults
+    └── main/
+        ├── CMakeLists.txt
+        ├── AppCommon.hpp
+        ├── AppSensorNode.hpp
+        ├── AppUi.hpp
+        ├── sensor.cpp
+        └── ui.c / ui.h / ui_helpers.c / ui_helpers.h
+```
 
-~~~powershell
-pio run -e sensor -t upload --upload-port COM9
-pio device monitor -p COM9 -b 115200
-~~~
+---
 
-Provision each board separately in the ESP RainMaker app. The QR appears in the serial monitor when provisioning starts. Use the app's Bluetooth option if needed.
+## Quick Start
 
-## RainMaker setup
-
-Create an automation with Sensor > light-intensity > 20 as the event and Plug > Power OFF as the action. Add a second rule for Power ON at a lower threshold if desired. Configure schedules and scenes in RainMaker. Link the ESP RainMaker skill in the Alexa app and discover devices.
-
-## Documentation
-
-- [Lab report and requirement mapping](LAB_REPORT.md)
-- [Software design](docs/design.md)
-- [Wiring and safety](docs/hardware.md)
-- [Demo video and screenshots](documentation/README.md)
-
-Software tests do not verify physical wiring, cloud account linking, or an OTA update. Record those results during the hardware demonstration.
-
-## Attribution
-
-Adapted from [michelouieacompanado-prog/esp32-smart-home](https://github.com/michelouieacompanado-prog/esp32-smart-home) and the Chapter 9 project in [Developing IoT Projects with ESP32, 2nd Edition](https://github.com/PacktPublishing/Developing-IoT-Projects-with-ESP32-2nd-edition/tree/main/ch9). The source repository credits the original authors. This repository contains an attributed snapshot and subsequent changes. ESP-IDF components are fetched by the component manager and retain their respective licenses.
-
-The source repository credits Miche Louie B. Acompañado, Shyane Novelle R. Canayan, and Emmery Mendoza.
+1. **Activate ESP-IDF:**
+   
+```bash
+   source ~/esp/esp-idf/export.sh
+   
+```
+2. **Flash the Smart Plug (`ESP32-C3`):**
+   
+```bash
+   cd plug
+   idf.py erase-flash flash monitor
+   
+```
+   Scan the QR code printed in the serial monitor using the **ESP RainMaker** app to provision the device.
+3. **Flash the Multisensor (`ESP32-S3-Box Lite`):**
+   
+```bash
+   cd sensor
+   idf.py erase-flash flash monitor -p /dev/ttyACM0
+   
+```
+   *(Pass `-p <port>` when both devkits are plugged in simultaneously.)* Scan the QR code in the **ESP RainMaker** app using the **`+`** icon.
+4. **Configure Automations & Voice:**
+   - **Schedules / Scenes / Automations:** Use the bottom tabs in the ESP RainMaker app.
+   - **Amazon Alexa:** Go to **Settings → Voice Services → Amazon Alexa**, complete account linking, then control devices from the Alexa app or say *"Turn off plug"*.
