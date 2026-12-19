@@ -1,5 +1,7 @@
 # Project documentation
 
+See the [Smart Home guide](smart-home-guide.md) for architecture, wiring, PlatformIO commands, and RainMaker setup.
+
 ## Hardware photos
 
 ![Two boards and OLED](screenshots/assembly-overview.jpg)

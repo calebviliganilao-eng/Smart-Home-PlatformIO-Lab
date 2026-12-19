@@ -1,5 +1,7 @@
 # Documentation — Smart Home (ESP32, ESP RainMaker & Alexa)
 
+> These notes describe the book’s ESP32-C3 and ESP32-S3 reference build. Use the [Smart Home guide](../documentation/smart-home-guide.md) for this repository’s two ESP32 DevKit v1 boards, SSD1306 OLED, and PlatformIO commands.
+
 ## 1. Project Overview
 
 This project builds a complete cloud-connected **Smart Home** solution using **ESP RainMaker** as the backend platform, mobile app interface, and voice-assistant bridge. It consists of two distinct ESP32 devices:

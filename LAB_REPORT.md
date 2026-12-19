@@ -4,6 +4,8 @@
 
 Build two ESP32 devices that exchange state through ESP RainMaker. The plug controls a low voltage demonstration load. The sensor displays temperature and light intensity locally and reports them to RainMaker.
 
+See the [Smart Home guide](documentation/smart-home-guide.md) for the system diagram, DevKit v1 pinout, firmware layout, and RainMaker and Alexa setup.
+
 ## 2. Requirements and implementation
 
 | Chapter 9 feature | Implementation | Evidence |
