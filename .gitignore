@@ -1,0 +1,10 @@
+.pio/
+build/
+sdkconfig
+sdkconfig.old
+sdkconfig.*
+!sdkconfig.defaults
+managed_components/
+.vscode/
+.cache/
+reference/

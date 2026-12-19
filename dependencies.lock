@@ -1,0 +1,175 @@
+dependencies:
+  bmp280:
+    component_hash: 85b85d5370898bf6b9b5851c759dbe67036f0ee3b980db8b518d2161584e542e
+    source:
+      git: https://github.com/UncleRus/esp-idf-lib.git
+      path: components/bmp280
+      type: git
+    version: 90374c67c5c6411553b35354e09ba75d917dddd3
+  esp_idf_lib_helpers:
+    component_hash: 32ab64af43dc9b3b45871add88dc7b04f9ee17bb587d4d14d7e117bb02a84edf
+    source:
+      git: https://github.com/UncleRus/esp-idf-lib.git
+      path: components/esp_idf_lib_helpers
+      type: git
+    version: 90374c67c5c6411553b35354e09ba75d917dddd3
+  espressif/cbor:
+    component_hash: dad9ca860963e930366510a10b422b3125a4fb27b979712ed65efcbcd742de50
+    source:
+      service_url: https://api.components.espressif.com/
+      type: service
+    version: 0.6.1~4
+  espressif/esp_daylight:
+    component_hash: e27629eb7e12da9e6d01c646e0e4ce6358b977b6f89d4f291a4cc1aea755af94
+    source:
+      service_url: https://api.components.espressif.com/
+      type: service
+    version: 1.0.1
+  espressif/esp_diag_data_store:
+    component_hash: 1967397300fbea608f688f71365b298a613eed48b694ee236cc60e6d06fda086
+    source:
+      service_url: https://api.components.espressif.com/
+      type: service
+    version: 1.1.1
+  espressif/esp_diagnostics:
+    component_hash: f91cd5bd3d6a9be134d7196bdecd5336825ab3fa37eab482647b07a6dabaa842
+    source:
+      service_url: https://api.components.espressif.com/
+      type: service
+    version: 1.3.4
+  espressif/esp_insights:
+    component_hash: ca4d40e8ea0810eb5d286a94e4758eb9fcb65ba2347d80d683a842a4dc22ecf8
+    source:
+      service_url: https://api.components.espressif.com/
+      type: service
+    version: 1.3.8
+  espressif/esp_rainmaker:
+    component_hash: 39d3d5ded4d2f5430367ba869d48ec1bbbb4c661ca668f140e1d9768bc668b01
+    source:
+      service_url: https://api.components.espressif.com/
+      type: service
+    version: 1.17.1
+  espressif/esp_schedule:
+    component_hash: 52d305300abcee86034c309eb200feb2dfbc95fcbfc5b7b9dcd137763a995dbf
+    source:
+      service_url: https://api.components.espressif.com/
+      type: service
+    version: 1.3.3
+  espressif/esp_secure_cert_mgr:
+    component_hash: fbd4c1b2bd6e6ad0aff2c098912c1939659cc0602cb580cdf250da9171ddb6d5
+    source:
+      service_url: https://api.components.espressif.com/
+      type: service
+    version: 2.9.4
+  espressif/jsmn:
+    component_hash: d80350c41bbaa827c98a25b6072df00884e72f54885996fab4a4f0aebce6b6c3
+    source:
+      service_url: https://api.components.espressif.com/
+      type: service
+    version: 1.1.0
+  espressif/json_generator:
+    component_hash: 45033e1c199b13f1c8c1b544fb7d4e2df6a8e3071ebdcb1b22582b61a7974ff2
+    source:
+      service_url: https://api.components.espressif.com/
+      type: service
+    version: 1.1.2
+  espressif/json_parser:
+    component_hash: d74b81729ad06ec11ff5eb5b1b0d7df1d00e6027fc11471f4b139c70dcf1b1e4
+    source:
+      service_url: https://api.components.espressif.com/
+      type: service
+    version: 1.0.3
+  espressif/mdns:
+    component_hash: b45092fd24df8389889e42e2c23aa9490bd4edf763cf912f3db8a4047733da4d
+    source:
+      service_url: https://api.components.espressif.com/
+      type: service
+    version: 1.16.0
+  espressif/network_provisioning:
+    component_hash: 8b2be80f0e2fada0cc3b3c845db72cd096752faa74cdf3b048c3acf0d0dc1d66
+    source:
+      service_url: https://api.components.espressif.com/
+      type: service
+    version: 1.2.5
+  espressif/qrcode:
+    component_hash: 31e70991ce22f28d73a4386417fc9c0993f61e1aab1832474fd9e3db8da9dcbd
+    source:
+      service_url: https://api.components.espressif.com/
+      type: service
+    version: 0.2.0
+  espressif/rmaker_app_insights:
+    component_hash: 321d49ea64a2e8e1879ef2f2c5a04f21eaf6fd178ce2b81558045666aac40133
+    source:
+      service_url: https://api.components.espressif.com/
+      type: service
+    version: 1.0.0
+  espressif/rmaker_app_network:
+    component_hash: 64a82fd66313b319136d5020679c84ff08c26f0a97d7b7a47e29d43a72a24c4a
+    source:
+      service_url: https://api.components.espressif.com/
+      type: service
+    version: 1.4.5
+  espressif/rmaker_cmd_resp:
+    component_hash: 6ba58771f5dec4e79529c7119bef949c12657243fe808795e1999371a04d4bfc
+    source:
+      service_url: https://api.components.espressif.com/
+      type: service
+    version: 1.0.1
+  espressif/rmaker_common:
+    component_hash: 78930038a9949c5cd547dd7cb7d425c99bd76896fdc4dae604bcadfbde66cf12
+    source:
+      service_url: https://api.components.espressif.com/
+      type: service
+    version: 1.13.1
+  espressif/rmaker_common_events:
+    component_hash: 3cd947e1e97c3c391087f0f82167c830dd20dd852e36db3c918f9bbff484b2ff
+    source:
+      service_url: https://api.components.espressif.com/
+      type: service
+    version: 1.2.0
+  espressif/rmaker_console:
+    component_hash: 17f09e3ad978e0637c3d3cddb65937a5e88b9d2f1545bdb893539d540273f1e0
+    source:
+      service_url: https://api.components.espressif.com/
+      type: service
+    version: 1.2.0
+  espressif/rmaker_system_ctrl:
+    component_hash: b4208fbc7e99b30fb1d272cbd30e578327079a6495499d12fb466b6c2fc0d899
+    source:
+      service_url: https://api.components.espressif.com/
+      type: service
+    version: 1.0.0
+  espressif/rmaker_time_sync:
+    component_hash: 5797d2fcd903cad6e9142981e1d0602d7b5efa2c9197a72da8d2e05be7ef568b
+    source:
+      service_url: https://api.components.espressif.com/
+      type: service
+    version: 1.0.2
+  espressif/rmaker_work_queue:
+    component_hash: 26f9da268e535e7f01418558fbaa495b03c22e1f7181c57f67b2d4d4492c67d2
+    source:
+      service_url: https://api.components.espressif.com/
+      type: service
+    version: 1.1.0
+  i2cdev:
+    component_hash: 5edced0a37b5ff0e79763ca3ed2c617fbd46c2285dbb1f38118a54f044d4097f
+    source:
+      git: https://github.com/UncleRus/esp-idf-lib.git
+      path: components/i2cdev
+      type: git
+    version: 90374c67c5c6411553b35354e09ba75d917dddd3
+  idf:
+    component_hash: null
+    source:
+      type: idf
+    version: 5.2.1
+  tsl2561:
+    component_hash: 4322dddaa928405d26e20ee7668307cba1f38861a2cc8668960de46c585a6b70
+    source:
+      git: https://github.com/UncleRus/esp-idf-lib.git
+      path: components/tsl2561
+      type: git
+    version: 90374c67c5c6411553b35354e09ba75d917dddd3
+manifest_hash: 1b8d487b704579222bf513a31fa443a6c0387b61e62b869003add0468a4b0295
+target: esp32
+version: 1.0.0
